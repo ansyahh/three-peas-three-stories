@@ -54,6 +54,15 @@ if (line.indexOf("peas") > line.indexOf("stories")) {
 if (!line.includes("nobody cries")) {
   throw new Error("the peace clause covers the parent too");
 }
+// The deal question has to sit between the contract and the
+// handshake: asked earlier it would interrupt the clauses, asked
+// later the sticky hand would already have sealed an unasked deal.
+if (!(line.indexOf("nobody cries") < line.indexOf("deal?"))) {
+  throw new Error("the peace clause comes before the deal question");
+}
+if (!(line.indexOf("deal?") < line.indexOf("sticky hand"))) {
+  throw new Error("the question is asked before the hand is offered");
+}
 if (!line.endsWith("sticky hand.")) {
   throw new Error("the sticky hand signs the deal last");
 }
